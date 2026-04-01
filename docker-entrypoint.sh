@@ -26,4 +26,10 @@ if [ "$changed" = "1" ]; then
     chown -R node:node /paperclip
 fi
 
+# Configure git to use GitHub token for private repo access
+if [ -n "${GITHUB_TOKEN:-}" ]; then
+    gosu node git config --global url."https://${GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"
+    gosu node git config --global url."https://${GITHUB_TOKEN}@github.com/".insteadOf "git@github.com:"
+fi
+
 exec gosu node "$@"
